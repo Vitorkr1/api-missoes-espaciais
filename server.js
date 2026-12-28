@@ -1,8 +1,10 @@
 const express = require("express");
 const app = express()
 require('./src/database/db')
+const missionRoutes = require('./src/routes/missionRouters');
 
 app.use(express.json())
+app.use('/missions', missionRoutes);
 
 app.get('/', (req,res) => {
   res.status(200).json({message:"api funcionando!"})
