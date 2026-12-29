@@ -26,4 +26,34 @@ function createMission(req, res) {
     });
 }
 
-module.exports = { createMission };
+async function getMission(req,res){
+ try{
+   const rows = await missionModel.getMissions();
+   return res.status(200).json(rows)
+
+ }  catch(err){
+    return res.status(500).json({message:"error no servidor!!"})
+ }
+
+}
+
+async function getMissionById(req,res) {
+    try{
+        const {id} = req.params
+        const row = await missionModel.getMissionsById(id)
+
+        if(!row){
+            return res.status(404).json({message:"Not found"})
+        }
+        res.status(200).json(row)
+
+    }catch(error){
+        return res.status(500).json({message:"erro no servidor"})
+    }
+    
+  
+
+    
+}
+
+module.exports = { createMission, getMission,getMissionById };

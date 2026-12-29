@@ -20,4 +20,31 @@ function createMission(mission,callback) {
     });
 }
 
-module.exports = { createMission };
+function getMissions(){
+    return new Promise((resolve, reject) => {
+        db.all(`SELECT * FROM missions`, (err,rows) => {
+            if(err){
+                return reject(err)
+            }
+            resolve(rows)
+        })
+    })    
+}
+
+function getMissionsById(id){
+    return new Promise((resolve,reject) => {
+        const sql =("SELECT * FROM missions WHERE id = ?")
+
+        const params = [id]
+
+        db.get(sql,params, function (err,row) {
+            if(err){
+                return reject(err)
+            }
+            resolve(row)
+
+        })
+        })
+}
+
+module.exports = { createMission , getMissions, getMissionsById};

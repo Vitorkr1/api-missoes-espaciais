@@ -4,5 +4,7 @@ const router = express.Router();
 const missionController = require('../controllers/missionController');
 
 router.post('/', missionController.createMission);
+router.get('/', missionController.getMission);
+router.get('/:id',missionController.getMissionById);
 
 module.exports = router;
