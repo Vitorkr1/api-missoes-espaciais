@@ -46,5 +46,33 @@ function getMissionsById(id){
         })
         })
 }
+function updateMission(id, dados) {
+    return new Promise((resolve, reject) => {
+        const sql = `
+            UPDATE missions
+            SET name = ?, crew = ?, spacecraft = ?,
+                destination = ?, status = ?, duration = ?
+            WHERE id = ?
+        `
 
-module.exports = { createMission , getMissions, getMissionsById};
+        const params = [
+            dados.name,
+            dados.crew,
+            dados.spacecraft,
+            dados.destination,
+            dados.status,
+            dados.duration,
+            id
+        ]
+
+        db.run(sql, params, function (err) {
+            if (err) {
+                return reject(err)
+            }
+
+            resolve(this.changes)
+        })
+    })
+}
+
+module.exports = { createMission , getMissions, getMissionsById, updateMission};

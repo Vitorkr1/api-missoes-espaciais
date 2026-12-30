@@ -56,4 +56,70 @@ async function getMissionById(req,res) {
     
 }
 
-module.exports = { createMission, getMission,getMissionById };
+async function updateMission(req, res) {
+    try {
+        const id = Number(req.params.id)
+
+        const {
+            name,
+            crew,
+            spacecraft,
+            destination,
+            status,
+            duration
+        } = req.body
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                message: "ID inválido"
+            })
+        }
+
+        if (
+            ![name, crew, spacecraft, destination, status]
+                .every(valor =>
+                    typeof valor === 'string' && valor.trim()
+                ) ||
+            !Number.isInteger(duration) ||
+            duration < 0
+        ) {
+            return res.status(400).json({
+                message: "Dados inválidos"
+            })
+        }
+
+        const mission = await missionModel.getMissionsById(id)
+
+        if (!mission) {
+            return res.status(404).json({
+                message: "Missão não encontrada"
+            })
+        }
+
+        const changes = await missionModel.updateMission(id, {
+            name,
+            crew,
+            spacecraft,
+            destination,
+            status,
+            duration
+        })
+
+        if (changes === 0) {
+            return res.status(404).json({
+                message: "Missão não encontrada"
+            })
+        }
+
+        const atualizada = await missionModel.getMissionsById(id)
+
+        return res.status(200).json(atualizada)
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Erro interno no servidor"
+        })
+    }
+}
+
+module.exports = { createMission, getMission,getMissionById ,updateMission};
