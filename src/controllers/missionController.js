@@ -122,4 +122,33 @@ async function updateMission(req, res) {
     }
 }
 
-module.exports = { createMission, getMission,getMissionById ,updateMission};
+async function deleteMission(req, res) {
+    try {
+        const id = Number(req.params.id)
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                message: "ID inválido"
+            })
+        }
+
+        const deleted = await missionModel.deleteMission(id)
+
+        if (!deleted) {
+            return res.status(404).json({
+                message: "Missão não encontrada"
+            })
+        }
+
+        return res.status(200).json({
+            message: "Missão excluída com sucesso"
+        })
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Erro interno no servidor"
+        })
+    }
+}
+
+module.exports = { createMission, getMission,getMissionById ,updateMission,deleteMission};

@@ -75,4 +75,18 @@ function updateMission(id, dados) {
     })
 }
 
-module.exports = { createMission , getMissions, getMissionsById, updateMission};
+function deleteMission(id) {
+    return new Promise((resolve, reject) => {
+        const sql = "DELETE FROM missions WHERE id = ?"
+
+        db.run(sql, [id], function (err) {
+            if (err) {
+                return reject(err)
+            }
+
+            resolve(this.changes)
+        })
+    })
+}
+
+module.exports = { createMission , getMissions, getMissionsById, updateMission, deleteMission};
