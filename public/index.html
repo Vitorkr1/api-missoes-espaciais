@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missões Espaciais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🚀 Gerenciamento de Missões Espaciais</h1>
+
+    <h2>Cadastrar missão</h2>
+
+   <form id="missionForm">
+    <input type="text" id="name" placeholder="Nome da missão" required>
+
+    <input type="text" id="crew" placeholder="Tripulação" required>
+
+    <input type="text" id="spacecraft" placeholder="Nave espacial" required>
+
+    <input type="text" id="destination" placeholder="Destino" required>
+
+    <input type="text" id="status" placeholder="Status" required>
+
+    <input type="number" id="duration" placeholder="Duração em dias" min="1" required>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+    <h2>Missões cadastradas</h2>
+
+    <div id="missionsList"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
